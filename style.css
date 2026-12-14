@@ -1934,3 +1934,9 @@ div:has(>div>#pp-uc) p{margin:0;color:#7d8da1;font-size:15px;line-height:1.55}
 #page-plans{display:none}
 body.pp-plans-open #page-plans{display:block!important}
 body.pp-plans-open .page-section:not(#page-plans){display:none!important}
+
+/* Plans design v2 */
+#pp-plans{background:transparent!important;border:0!important;padding:0!important}
+#pp-plans>h3{font-size:24px}
+#page-plans .panel{background:transparent;border:0;box-shadow:none;padding:0}
+@media(max-width:700px){#pp-plans div[style*="display:flex"]{flex-direction:column}}
