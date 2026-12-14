@@ -1877,3 +1877,8 @@ body:not(.auth-ready)::after{content:"Loading PayPilot AI...";position:fixed;ins
 .sidebar nav a{order:1}
 #pp-notif-link{order:8}
 .sidebar nav a[data-page="Business Settings"]{order:9}
+
+.auth-divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:#7d8da1;font-size:13px}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:#e6e9f2}
+.google-btn{width:100%;background:#fff!important;color:#363949!important;border:1px solid #e6e9f2!important;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;border-radius:12px;font-weight:600;box-shadow:0 2px 8px rgba(132,139,200,.12)}
+.google-g{font-weight:800;background:linear-gradient(90deg,#4285f4,#ea4335,#fbbc05,#34a853);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:18px}
