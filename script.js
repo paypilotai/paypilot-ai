@@ -1279,6 +1279,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     try { const result = await authClient.from("clients").select("id").eq("business_id", bid).eq("name", name).maybeSingle(); return result.data ? result.data.id : null; } catch (error) { return null; }
   }
   async function saveInvoiceExtended(button) {
+    if (window.__ppSavingInvoice) return; window.__ppSavingInvoice=1; setTimeout(function(){window.__ppSavingInvoice=0},3000);
     ensureInvoiceForm();
     const client = byId("invoice-client") ? byId("invoice-client").value.trim() : "";
     const due = byId("invoice-date") ? byId("invoice-date").value : "";
@@ -1289,7 +1290,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if (totals.discount < 0 || totals.taxRate < 0) { toast2("Tax and discount cannot be negative.", "error"); return; }
     const list = allInvoices();
     const existing = editingId ? list.find((invoice) => String(invoice.id) === String(editingId)) : null;
-    const globalNumber = existing ? null : await globalNextInvoiceNumber();
+    const globalNumber = existing ? null : (window.__ppReservedNumber || (window.__ppReservedNumber = await globalNextInvoiceNumber()));
     const invoice = Object.assign({}, existing || {}, {
       id: existing ? existing.id : Date.now(), client, amount: totals.total, total: totals.total, subtotal: totals.subtotal,
       tax_rate: totals.taxRate, tax_amount: totals.taxAmount, discount: totals.discount,
@@ -1324,7 +1325,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       document.querySelectorAll(".modal, .invoice-modal").forEach((modal) => { modal.style.display = "none"; modal.hidden = true; });
       if (typeof refreshAll === "function") refreshAll();
     } catch (error) { console.error(error); toast2(error.message || "Could not save invoice.", "error"); }
-    finally { if (button) { button.disabled = false; button.textContent = editingId ? "Update Invoice" : "Save Invoice"; } }
+    finally { window.__ppReservedNumber=null; window.__ppSavingInvoice=0; if (button) { button.disabled = false; button.textContent = editingId ? "Update Invoice" : "Save Invoice"; } }
   }
   function ensureModals() {
     if (byId("invoice-preview-modal")) return;
