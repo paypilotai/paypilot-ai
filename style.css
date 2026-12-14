@@ -1915,3 +1915,8 @@ div:has(>div>#pp-uc) p{margin:0;color:#7d8da1;font-size:15px;line-height:1.55}
 .pp-kpi-grid>div{background:#f6f6f9;border:1px solid #e6e9f2;border-radius:16px;padding:16px;min-width:0;overflow:hidden}
 .pp-kpi-grid span{display:block;font-size:12.5px!important;font-weight:600!important;color:#7d8da1!important;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;overflow-wrap:anywhere}
 .pp-kpi-grid strong{display:block;font-size:24px!important;font-weight:700;color:#363949}
+
+/* Outstanding Analysis spacing */
+.pp-kpi-grid+h4{margin:26px 0 14px!important;font-size:18px}
+.pp-kpi-grid+h4~div{margin:0 0 18px!important}
+.pp-kpi-grid+h4~div>div:first-child{margin-bottom:8px;font-size:15px}
