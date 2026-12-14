@@ -2088,3 +2088,6 @@ window.addEventListener('click',async function(e){var b=e.target.closest&&e.targ
 
 /* Mobile table labels: copy thead text into td data-label */
 (function(){function label(){document.querySelectorAll('table').forEach(function(tb){var heads=[].map.call(tb.querySelectorAll('thead th'),function(th){return th.textContent.trim()});if(!heads.length)return;tb.querySelectorAll('tbody tr').forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(heads[i]&&td.dataset.label!==heads[i])td.dataset.label=heads[i]});});});}label();setInterval(label,1000);})();
+
+/* Profile circle shows PayPilot sparkle instead of initial */
+(function(){function fix(){document.querySelectorAll('.profile').forEach(function(el){if(el.textContent.trim()!=='✦')el.textContent='✦';});}fix();setInterval(fix,1000);})();
