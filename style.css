@@ -1891,3 +1891,6 @@ div:has(>#pp-uc){gap:12px!important;margin-top:22px}
 div:has(>div>#pp-uc){padding:28px 24px!important;border-radius:20px!important;box-shadow:0 2rem 3rem rgba(132,139,200,.3)}
 div:has(>div>#pp-uc) h3{font-size:21px;margin:0 0 8px}
 div:has(>div>#pp-uc) p{margin:0;color:#7d8da1;font-size:15px;line-height:1.55}
+
+/* No shadows under Overview cards */
+#page-overview .card,#page-overview .stat-card,#page-overview .content-card{box-shadow:none!important}
