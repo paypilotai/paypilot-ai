@@ -1931,3 +1931,6 @@ div:has(>div>#pp-uc) p{margin:0;color:#7d8da1;font-size:15px;line-height:1.55}
 /* Plans rank cards clean */
 #page-business-settings h4{font-size:18px;margin:24px 0 12px}
 #page-business-settings button:disabled{opacity:.65}
+#page-plans{display:none}
+body.pp-plans-open #page-plans{display:block!important}
+body.pp-plans-open .page-section:not(#page-plans){display:none!important}
