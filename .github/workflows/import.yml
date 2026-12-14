@@ -1,0 +1,25 @@
+name: Import PayPilot
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download files
+        run: |
+          base="https://es-d-27356688120261216-01a26a66-4758-721f-80d3-fd12daa7f449.codepen.dev"
+          curl -fL "$base/index.html" -o index.html
+          curl -fL "$base/style.css" -o style.css
+          curl -fL "$base/script.js" -o script.js
+          ls -l index.html style.css script.js
+          grep -i -m1 PayPilot index.html
+          grep -i -m1 supabase index.html script.js || true
+      - name: Commit files
+        run: |
+          git config user.name paypilotai
+          git config user.email muhammaddinkhanbangash@gmail.com
+          git add index.html style.css script.js
+          git commit -m "Import PayPilot from CodePen"
+          git push
