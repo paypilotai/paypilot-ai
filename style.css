@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 :root {
   --blue: #4169e1;
@@ -16,7 +16,7 @@
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Poppins', sans-serif;
   background: var(--bg);
   color: var(--dark);
 }
@@ -1357,7 +1357,7 @@ tbody tr:hover{background:#fbfcff}
 @media(max-width:700px){.ai-grid{grid-template-columns:repeat(2,1fr)}.ai-card strong{font-size:16px}.ai-bar-row{grid-template-columns:82px 1fr 92px;font-size:12px}.ai-section{padding:16px 14px}.ai-actions button,.ai-actions a{flex:1 1 42%}}
 
 /* AI Assistant upright typography */
-#page-ai-assistant,#page-ai-assistant *{font-family:'Inter',sans-serif!important;font-style:normal!important}
+#page-ai-assistant,#page-ai-assistant *{font-family:'Poppins',sans-serif!important;font-style:normal!important}
 #page-ai-assistant h3,#page-ai-assistant h4,#page-ai-assistant h5,#page-ai-assistant label,#page-ai-assistant button,#page-ai-assistant input,#page-ai-assistant select,#page-ai-assistant textarea{font-style:normal!important}
 
 /* AI Assistant narrow layout fix */
@@ -1571,7 +1571,7 @@ body.authenticated #auth-screen{display:none!important}
   --ring:0 0 0 3px rgba(37,99,235,.18);
 }
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--dark);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--dark);font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 ::selection{background:#bfdbfe}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 img,svg,canvas{max-width:100%}
@@ -1791,3 +1791,22 @@ input[type=checkbox]{accent-color:var(--blue)}
   .auth-container button{margin-top:16px;padding:12px}
   .auth-container #login-form>p:last-child,.auth-container #signup-form>p:last-child{margin-top:14px}
 }
+
+/* AsmrProg-inspired palette + Poppins (2026-12-14) */
+:root{--blue:#7380ec;--blue-dark:#5f6fe0;--navy:#363949;--bg:#f6f6f9;--surface:#fff;--surface-2:#f6f6f9;--dark:#363949;--muted:#7d8da1;--border:#e6e9f2;--success:#1b9e75;--warning:#b7791f;--danger:#ff7782}
+body{font-family:Poppins,system-ui,sans-serif;background:#f6f6f9;color:#363949}
+#auth-screen{background:#f6f6f9}
+.auth-container{box-shadow:0 2rem 3rem rgba(132,139,200,.18)}
+.sidebar{background:#fff;color:#363949;border-right:1px solid #e6e9f2}
+.sidebar h2{color:#363949!important;-webkit-text-fill-color:#363949!important}
+.sidebar h2 span{color:#7380ec!important;-webkit-text-fill-color:#7380ec!important}
+.sidebar nav a{color:#7d8da1}
+.sidebar nav a:hover{background:#f6f6f9;color:#363949}
+.sidebar nav a.active{background:#7380ec;color:#fff}
+.hero,.welcome-card,.overview-hero{background:#fff!important;color:#363949!important;border:1px solid #e6e9f2;box-shadow:0 2rem 3rem rgba(132,139,200,.12)}
+button,.primary-btn{background:#7380ec}
+button:hover,.primary-btn:hover{background:#5f6fe0}
+.welcome{background:#fff!important;color:#363949!important;border:1px solid #e6e9f2;box-shadow:0 2rem 3rem rgba(132,139,200,.12)}
+.welcome h2,.welcome p{color:#363949!important}
+.welcome .eyebrow{color:#7380ec!important}
+.welcome button{background:#7380ec!important;color:#fff!important}
