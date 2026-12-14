@@ -1882,3 +1882,12 @@ body:not(.auth-ready)::after{content:"Loading PayPilot AI...";position:fixed;ins
 .auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:#e6e9f2}
 .google-btn{width:100%;background:#fff!important;color:#363949!important;border:1px solid #e6e9f2!important;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;border-radius:12px;font-weight:600;box-shadow:0 2px 8px rgba(132,139,200,.12)}
 .google-g{font-weight:800;background:linear-gradient(90deg,#4285f4,#ea4335,#fbbc05,#34a853);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:18px}
+
+/* Confirm dialog professional spacing */
+div:has(>#pp-uc){gap:12px!important;margin-top:22px}
+#pp-uc,#pp-uo{flex:1;padding:14px 16px!important;border-radius:12px!important;font-size:15px;font-weight:600;min-height:50px}
+#pp-uc{background:#f6f6f9!important;color:#363949!important;border:1px solid #e6e9f2!important}
+#pp-uo{background:#e5484d!important}
+div:has(>div>#pp-uc){padding:28px 24px!important;border-radius:20px!important;box-shadow:0 2rem 3rem rgba(132,139,200,.3)}
+div:has(>div>#pp-uc) h3{font-size:21px;margin:0 0 8px}
+div:has(>div>#pp-uc) p{margin:0;color:#7d8da1;font-size:15px;line-height:1.55}
