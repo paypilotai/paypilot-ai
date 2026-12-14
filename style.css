@@ -1826,3 +1826,6 @@ button:hover,.primary-btn:hover{background:#5f6fe0}
 button,a{-webkit-tap-highlight-color:transparent}
 button:focus,a:focus{outline:none}
 button:focus-visible,a:focus-visible{outline:2px solid rgba(115,128,236,.45);outline-offset:2px}
+.client-meta div{font-size:12px;word-break:keep-all;overflow-wrap:normal;text-align:center}
+.client-actions button{font-size:13px;padding:10px 6px;white-space:nowrap}
+.toast-container .toast{margin-top:8px}
