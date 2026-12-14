@@ -1743,14 +1743,19 @@ window.__paypilotPdfTest=async function(){const results=[];for(const template of
     
     let y = 28;
     if (data.logo && data.logo.src && data.logo.src.startsWith("data:image")) { try { pdf.addImage(data.logo.src, data.logo.src.includes("png") ? "PNG" : "JPEG", left, y - 8, 34, 18); y += 14; } catch (e) {} }
-    pdf.setFillColor(accent[0], accent[1], accent[2]); pdf.roundedRect(left, y - 7, 11, 11, 3, 3, "F");
-    pdf.setTextColor(255, 255, 255); pdf.setFont(font, "bold"); pdf.setFontSize(13); pdf.text("*", left + 5.5, y + 0.5, { align: "center" });
-    pdf.setTextColor(54, 57, 73); pdf.setFontSize(19); pdf.text("PayPilot", left + 15, y + 1);
+    pdf.setFillColor(54, 57, 73);
+    const sx = left + 5, sy = y - 2.5, sr = 5.5, si = 1.6;
+    pdf.triangle(sx, sy - sr, sx + si, sy - si, sx + sr, sy, "F");
+    pdf.triangle(sx + sr, sy, sx + si, sy + si, sx, sy + sr, "F");
+    pdf.triangle(sx, sy + sr, sx - si, sy + si, sx - sr, sy, "F");
+    pdf.triangle(sx - sr, sy, sx - si, sy - si, sx, sy - sr, "F");
+    pdf.setFont(font, "bold");
+    pdf.setTextColor(54, 57, 73); pdf.setFontSize(19); pdf.text("PayPilot", left + 13, y + 1);
     const brandW = pdf.getTextWidth("PayPilot");
-    pdf.setTextColor(accent[0], accent[1], accent[2]); pdf.text(" AI", left + 15 + brandW, y + 1);
+    pdf.setTextColor(accent[0], accent[1], accent[2]); pdf.text(" AI", left + 13 + brandW, y + 1);
     y += 9;
     pdf.setTextColor(54, 57, 73); pdf.setFont(font, "bold"); pdf.setFontSize(13);
-    pdf.splitTextToSize(data.business, 92).forEach((line) => { pdf.text(line, left, y); y += 6.5; });
+    if (!/^paypilot/i.test(data.business)) pdf.splitTextToSize(data.business, 92).forEach((line) => { pdf.text(line, left, y); y += 6.5; });
     pdf.setFont(font, "normal"); pdf.setFontSize(10); pdf.setTextColor(125, 141, 161);
     data.contact.forEach((line) => pdf.splitTextToSize(line, 92).forEach((part) => { pdf.text(part, left, y); y += 5; }));
     let ry = 28;
@@ -1760,12 +1765,13 @@ window.__paypilotPdfTest=async function(){const results=[];for(const template of
     [["Status", data.status], ["Issue date", data.issue], ["Due date", data.due]].forEach(([label, value]) => { pdf.setTextColor(125, 141, 161); pdf.setFont(font, "normal"); pdf.setFontSize(9.5); pdf.text(label, 137, ry); pdf.setTextColor(54, 57, 73); pdf.setFont(font, "bold"); pdf.text(String(value), right - 5, ry, { align: "right" }); ry += 7; });
     y = Math.max(y, ry) + 5;
     pdf.setDrawColor(230, 235, 245); pdf.line(left, y, right, y); y += 12;
-    pdf.setFont(font, "bold"); pdf.setFontSize(10); pdf.setTextColor(accent[0], accent[1], accent[2]); pdf.text("BILL TO", left, y); y += 7;
+    const billBoxY = y - 6; pdf.setDrawColor(230, 233, 242); pdf.setFillColor(246, 246, 249); pdf.roundedRect(left, billBoxY, 86, 30, 3, 3, "FD"); y += 1;
+    pdf.setFont(font, "bold"); pdf.setFontSize(10); pdf.setTextColor(accent[0], accent[1], accent[2]); pdf.text("BILL TO", left + 5, y); y += 7;
     pdf.setTextColor(23, 35, 60); pdf.setFontSize(13);
-    if (data.clientLines[0]) { pdf.splitTextToSize(data.clientLines[0], 100).forEach((line) => { pdf.text(line, left, y); y += 6; }); }
+    if (data.clientLines[0]) { pdf.splitTextToSize(data.clientLines[0], 76).forEach((line) => { pdf.text(line, left + 5, y); y += 6; }); }
     pdf.setFont(font, "normal"); pdf.setFontSize(10.5); pdf.setTextColor(61, 75, 102);
-    data.clientLines.slice(1).forEach((line) => pdf.splitTextToSize(line, 100).forEach((part) => { pdf.text(part, left, y); y += 5.5; }));
-    if (data.description) { y += 6; pdf.setFont(font, "bold"); pdf.setFontSize(10); pdf.setTextColor(accent[0], accent[1], accent[2]); pdf.text("DESCRIPTION", left, y); y += 6; pdf.setFont(font, "normal"); pdf.setTextColor(61, 75, 102); pdf.splitTextToSize(data.description, width).forEach((line) => { pdf.text(line, left, y); y += 5.5; }); }
+    data.clientLines.slice(1).forEach((line) => pdf.splitTextToSize(line, 76).forEach((part) => { pdf.text(part, left + 5, y); y += 5.5; })); y = Math.max(y, billBoxY + 30);
+    if (data.description) { y += 8; const descLines = pdf.splitTextToSize(data.description, width - 10); pdf.setDrawColor(230, 233, 242); pdf.setFillColor(255, 255, 255); pdf.roundedRect(left, y - 6, width, 16 + descLines.length * 5.5, 3, 3, "FD"); pdf.setFont(font, "bold"); pdf.setFontSize(10); pdf.setTextColor(accent[0], accent[1], accent[2]); pdf.text("DESCRIPTION", left + 5, y); y += 6; pdf.setFont(font, "normal"); pdf.setTextColor(61, 75, 102); descLines.forEach((line) => { pdf.text(line, left + 5, y); y += 5.5; }); y += 4; }
     y += 10;
     const cols = [{ x: left, w: 82, label: "Description", align: "left" }, { x: left + 82, w: 20, label: "Qty", align: "center" }, { x: left + 102, w: 34, label: "Rate", align: "right" }, { x: left + 136, w: 38, label: "Amount", align: "right" }];
     function tableHeader() { pdf.setFillColor(accent[0], accent[1], accent[2]); pdf.roundedRect(left, y, width, 11, 2, 2, "F"); pdf.setTextColor(255, 255, 255); pdf.setFont(font, "bold"); pdf.setFontSize(10); cols.forEach((col) => pdf.text(col.label, col.align === "right" ? col.x + col.w - 4 : col.align === "center" ? col.x + col.w / 2 : col.x + 4, y + 7.2, { align: col.align })); y += 11; }
