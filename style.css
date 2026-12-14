@@ -1911,3 +1911,7 @@ div:has(>div>#pp-uc) p{margin:0;color:#7d8da1;font-size:15px;line-height:1.55}
 #page-reports .stats-grid>div{background:#f6f6f9;border:1px solid #e6e9f2;border-radius:16px;padding:16px!important;min-width:0;overflow:hidden}
 #page-reports .stats-grid span{display:block;font-size:12.5px!important;font-weight:600;color:#7d8da1;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;overflow-wrap:anywhere}
 #page-reports .stats-grid strong{display:block;font-size:24px!important;font-weight:700;color:#363949}
+.pp-kpi-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;margin:14px 0}
+.pp-kpi-grid>div{background:#f6f6f9;border:1px solid #e6e9f2;border-radius:16px;padding:16px;min-width:0;overflow:hidden}
+.pp-kpi-grid span{display:block;font-size:12.5px!important;font-weight:600!important;color:#7d8da1!important;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;overflow-wrap:anywhere}
+.pp-kpi-grid strong{display:block;font-size:24px!important;font-weight:700;color:#363949}
