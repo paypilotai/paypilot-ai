@@ -1835,3 +1835,8 @@ button:focus-visible,a:focus-visible{outline:2px solid rgba(115,128,236,.45);out
 #page-business-settings label:has(>input[type="checkbox"]){display:flex;align-items:flex-start;gap:10px;text-align:left}
 #page-business-settings input[type="checkbox"]{width:18px;height:18px;margin:2px 0 0;flex:0 0 auto}
 #page-business-settings p,#page-business-settings li{font-size:14px;line-height:1.55}
+
+/* No login flash on refresh: loading until session check finishes */
+body:not(.auth-ready) #auth-screen{display:none!important}
+body:not(.auth-ready) .app{display:none!important}
+body:not(.auth-ready)::after{content:"Loading PayPilot AI...";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#f6f6f9;color:#363949;font-family:Poppins,sans-serif;font-weight:600;z-index:10000}

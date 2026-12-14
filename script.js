@@ -664,11 +664,13 @@ const signupForm = document.getElementById("signup-form");
 const authMessage = document.getElementById("auth-message");
 
 function showLoginScreen() {
+  document.body.classList.add("auth-ready");
   document.body.classList.remove("authenticated");
   authScreen.style.setProperty("display", "flex", "important");
   dashboard.style.setProperty("display", "none", "important");
 }
 function showDashboard() {
+  document.body.classList.add("auth-ready");
   document.body.classList.add("authenticated");
   authScreen.style.setProperty("display", "none", "important");
   dashboard.style.removeProperty("display");
