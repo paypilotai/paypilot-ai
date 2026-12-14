@@ -1829,3 +1829,9 @@ button:focus-visible,a:focus-visible{outline:2px solid rgba(115,128,236,.45);out
 .client-meta div{font-size:12px;word-break:keep-all;overflow-wrap:normal;text-align:center}
 .client-actions button{font-size:13px;padding:10px 6px;white-space:nowrap}
 .toast-container .toast{margin-top:8px}
+
+/* Settings cleanup: internal dev checklists are not product UI */
+#pp-launch{display:none!important}
+#page-business-settings label:has(>input[type="checkbox"]){display:flex;align-items:flex-start;gap:10px;text-align:left}
+#page-business-settings input[type="checkbox"]{width:18px;height:18px;margin:2px 0 0;flex:0 0 auto}
+#page-business-settings p,#page-business-settings li{font-size:14px;line-height:1.55}
