@@ -974,6 +974,10 @@ console.log("PayPilot AI script loaded successfully.");
     allInvoices().forEach((invoice) => { const match = String(numberOf(invoice)).match(/(\d+)\s*$/); if (match) max = Math.max(max, Number(match[1])); });
     return "INV-" + String(max + 1).padStart(4, "0");
   }
+  async function globalNextInvoiceNumber() {
+    try { const r = await authClient.rpc("next_invoice_number"); if (!r.error && r.data) return r.data; } catch (e) {}
+    return nextInvoiceNumber();
+  }
   function getPayments() { try { return JSON.parse(localStorage.getItem("paypilot_payments") || "[]"); } catch (error) { return []; } }
   function persistPayments(list) { localStorage.setItem("paypilot_payments", JSON.stringify(list)); }
   statusLabel = computedStatus;
@@ -1285,13 +1289,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if (totals.discount < 0 || totals.taxRate < 0) { toast2("Tax and discount cannot be negative.", "error"); return; }
     const list = allInvoices();
     const existing = editingId ? list.find((invoice) => String(invoice.id) === String(editingId)) : null;
+    const globalNumber = existing ? null : await globalNextInvoiceNumber();
     const invoice = Object.assign({}, existing || {}, {
       id: existing ? existing.id : Date.now(), client, amount: totals.total, total: totals.total, subtotal: totals.subtotal,
       tax_rate: totals.taxRate, tax_amount: totals.taxAmount, discount: totals.discount,
       line_items: totals.items.length ? totals.items : [{ description: byId("invoice-description").value.trim() || "Service", quantity: 1, rate: totals.total, total: totals.total }],
       description: byId("invoice-description").value.trim(), issue_date: byId("invoice-issue-date").value || new Date().toISOString().slice(0, 10),
       date: due, due_date: due, template: byId("invoice-template").value,
-      invoice_number: existing ? numberOf(existing) : nextInvoiceNumber(),
+      invoice_number: existing ? numberOf(existing) : globalNumber,
       amount_paid: existing ? paidOf(existing) : 0, currency: localStorage.getItem("paypilot_currency") || "USD"
     });
     invoice.balance = balanceOf(invoice);
