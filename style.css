@@ -1840,3 +1840,22 @@ button:focus-visible,a:focus-visible{outline:2px solid rgba(115,128,236,.45);out
 body:not(.auth-ready) #auth-screen{display:none!important}
 body:not(.auth-ready) .app{display:none!important}
 body:not(.auth-ready)::after{content:"Loading PayPilot AI...";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#f6f6f9;color:#363949;font-family:Poppins,sans-serif;font-weight:600;z-index:10000}
+
+/* Hardcoded mobile invoice labels (no JS dependency) */
+@media(max-width:1100px){
+ #invoice-list td:nth-child(1)::before,#all-invoice-list td:nth-child(1)::before{content:"INVOICE"}
+ #invoice-list td:nth-child(2)::before,#all-invoice-list td:nth-child(2)::before{content:"CLIENT"}
+ #invoice-list td:nth-child(3)::before,#all-invoice-list td:nth-child(3)::before{content:"TOTAL"}
+ #invoice-list td:nth-child(4)::before,#all-invoice-list td:nth-child(4)::before{content:"DUE DATE"}
+ #invoice-list td:nth-child(5)::before,#all-invoice-list td:nth-child(5)::before{content:"STATUS"}
+ #invoice-list td:nth-child(6)::before,#all-invoice-list td:nth-child(6)::before{content:"BALANCE"}
+ #invoice-list td:nth-child(7)::before,#all-invoice-list td:nth-child(7)::before{content:"ACTIONS"}
+}
+
+/* Invoice actions placement on mobile */
+@media(max-width:1100px){
+ #invoice-list td[data-label="ACTIONS"],#all-invoice-list td[data-label="ACTIONS"]{flex-direction:column;align-items:stretch;gap:8px}
+ #invoice-list td[data-label="ACTIONS"] .invoice-actions,#all-invoice-list td[data-label="ACTIONS"] .invoice-actions{display:flex;gap:8px;width:100%}
+ #invoice-list td[data-label="ACTIONS"] button,#all-invoice-list td[data-label="ACTIONS"] button{flex:1 1 0;min-height:44px;padding:10px 8px;white-space:nowrap}
+ #invoice-list td[data-label="ACTIONS"] button:last-child,#all-invoice-list td[data-label="ACTIONS"] button:last-child{flex:0 0 52px}
+}
