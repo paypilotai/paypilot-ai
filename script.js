@@ -2091,3 +2091,6 @@ window.addEventListener('click',async function(e){var b=e.target.closest&&e.targ
 
 /* Profile circle shows PayPilot sparkle instead of initial */
 (function(){function fix(){document.querySelectorAll('.profile').forEach(function(el){if(el.textContent.trim()!=='✦')el.textContent='✦';});}fix();setInterval(fix,1000);})();
+
+/* Single invoice design: hide template selector everywhere */
+(function(){function hide(){document.querySelectorAll('select').forEach(function(s){var opts=[].map.call(s.options,function(o){return o.textContent.trim().toLowerCase()});if(opts.includes('professional')&&opts.includes('modern')){s.value='professional';var wrap=s.closest('label')||s.parentElement;if(wrap)wrap.style.display='none';s.style.display='none';}});document.querySelectorAll('label').forEach(function(l){if(/^template$/i.test(l.textContent.trim()))l.style.display='none';});}hide();setInterval(hide,800);})();
