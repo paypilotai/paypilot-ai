@@ -1871,3 +1871,9 @@ body:not(.auth-ready)::after{content:"Loading PayPilot AI...";position:fixed;ins
 #pp-notif-modal input[type=number]{width:64px!important;padding:9px 10px;border:1px solid #e6e9f2;border-radius:10px;font-size:15px;text-align:center;margin:0 4px}
 #pp-notif-modal button{border-radius:12px;padding:12px 18px;font-weight:600}
 #pp-notif-modal h3{font-size:18px;margin:20px 0 6px}
+
+/* Nav order: Notifications before Business Settings (last) */
+.sidebar nav{display:flex}
+.sidebar nav a{order:1}
+#pp-notif-link{order:8}
+.sidebar nav a[data-page="Business Settings"]{order:9}
