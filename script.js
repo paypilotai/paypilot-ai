@@ -1371,7 +1371,18 @@ document.addEventListener('click',async function(e){var b=e.target.closest('butt
     if (printWindow) { printWindow.document.write("<html><head><title>" + esc(numberOf(invoice)) + "</title></head><body>" + doc.outerHTML + "</body></html>"); printWindow.document.close(); printWindow.print(); }
     toast2("Print dialog opened. Choose Save as PDF.");
   }
-  function summaryText(invoice) { return "Invoice " + numberOf(invoice) + "\nClient: " + (invoice.client || "") + "\nTotal: " + money(totalOf(invoice)) + "\nPaid: " + money(paidOf(invoice)) + "\nBalance: " + money(balanceOf(invoice)) + "\nDue: " + fmtDate(invoice.date || invoice.due_date) + "\nStatus: " + computedStatus(invoice); }
+  function summaryText(invoice) { var nl=String.fromCharCode(10); return "Hello "+(invoice.client||"there")+","+nl+nl+"Your invoice "+numberOf(invoice)+" is ready."+nl+nl+"Total: "+money(totalOf(invoice))+nl+"Paid: "+money(paidOf(invoice))+nl+"Balance due: "+money(balanceOf(invoice))+nl+"Due date: "+fmtDate(invoice.date||invoice.due_date)+nl+"Status: "+computedStatus(invoice)+nl+nl+"Thank you for your business."+nl+"- PayPilot AI"; }
+
+
+
+
+
+
+
+
+
+
+
   async function shareInvoice(invoice) {
     const text = summaryText(invoice);
     try { await navigator.clipboard.writeText(text); toast2("Invoice summary copied. Opening share options..."); } catch (error) { toast2("Invoice summary ready to share."); }
