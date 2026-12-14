@@ -1706,10 +1706,11 @@ window.__paypilotPdfTest=async function(){const results=[];for(const template of
     const metaText = ps[1] ? ps[1].innerText : "";
     const metaLines = metaText.split("\n").map(clean).filter(Boolean);
     const getMeta = (label) => { const line = metaLines.find((x) => x.toLowerCase().startsWith(label.toLowerCase())); return line ? clean(line.slice(label.length).replace(/^:/, "")) : ""; };
-    let number = metaLines[0] || "Invoice";
-    let issue = getMeta("Issue");
-    const due = getMeta("Due");
-    const status = getMeta("Status") || "Pending";
+    const metaFlat = clean(element.textContent);
+    let number = (metaFlat.match(/INV-\d+/) || [metaLines[0] || "Invoice"])[0];
+    let issue = getMeta("Issue") || (metaFlat.match(/Issue:?\s*(\d{2}-\d{2}-\d{4})/) || [])[1] || "";
+    const due = getMeta("Due") || (metaFlat.match(/Due:?\s*(\d{2}-\d{2}-\d{4})/) || [])[1] || "";
+    const status = getMeta("Status") || (metaFlat.match(/Status:?\s*(Paid|Pending|Partial|Overdue)/i) || [])[1] || "Pending";
     if (!issue || issue === "-") {
       try { const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); const found = list.find((i) => (i.invoice_number || i.number) === number); const raw = found && (found.issue_date || found.created_at || found.date || found.due_date); if (raw) { const p = String(raw).slice(0, 10).split("-"); issue = p.length === 3 ? p[2] + "-" + p[1] + "-" + p[0] : String(raw); } } catch (e) {}
     }
@@ -1730,16 +1731,16 @@ window.__paypilotPdfTest=async function(){const results=[];for(const template of
     if (!JsPdf) throw new Error("PDF library did not load.");
     const data = parseDoc(element);
     const template = element.classList.contains("classic") ? "classic" : element.classList.contains("modern") ? "modern" : "professional";
-    const accent = template === "modern" ? [65, 105, 225] : [23, 35, 60];
-    const light = template === "classic" ? [243, 239, 230] : [238, 243, 255];
+    const accent = [115, 128, 236];
+    const light = [246, 246, 249];
     const font = template === "classic" ? "times" : "helvetica";
     const pdf = new JsPdf({ unit: "mm", format: "a4", orientation: "portrait" });
     const left = 18, right = 192, width = right - left;
     let page = 1;
-    function footer() { pdf.setFont(font, "normal"); pdf.setFontSize(9); pdf.setTextColor(113, 128, 150); pdf.text("Thank you for your business. Please reference " + data.number + " with your payment.", left, 282); pdf.text("Page " + page, right, 282, { align: "right" }); pdf.setDrawColor(230, 235, 245); pdf.line(left, 276, right, 276); }
+    function footer() { pdf.setFont(font, "normal"); pdf.setFontSize(9); pdf.setTextColor(113, 128, 150); pdf.text("Thank you for your business. Reference: " + data.number, left, 282); pdf.text("Page " + page, right, 282, { align: "right" }); pdf.setDrawColor(230, 235, 245); pdf.line(left, 276, right, 276); }
     function newPage() { footer(); pdf.addPage(); page++; return 22; }
-    pdf.setFillColor(accent[0], accent[1], accent[2]); pdf.rect(0, 0, 210, template === "modern" ? 16 : 8, "F");
-    if (template === "modern") { pdf.setFillColor(23, 35, 60); pdf.triangle(150, 0, 210, 0, 210, 16, "F"); }
+    pdf.setFillColor(accent[0], accent[1], accent[2]); pdf.rect(0, 0, 210, 4, "F");
+    
     let y = 28;
     if (data.logo && data.logo.src && data.logo.src.startsWith("data:image")) { try { pdf.addImage(data.logo.src, data.logo.src.includes("png") ? "PNG" : "JPEG", left, y - 8, 34, 18); y += 14; } catch (e) {} }
     pdf.setTextColor(23, 35, 60); pdf.setFont(font, "bold"); pdf.setFontSize(21);
