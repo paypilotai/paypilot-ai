@@ -21,11 +21,13 @@
       <h2>Welcome back</h2>
       <p>Login to your account</p>
 
-      <input type="email" id="login-email"
-        placeholder="Email address">
+      <label for="login-email">Email address</label>
+      <input type="email" id="login-email" autocomplete="email"
+        placeholder="you@company.com">
 
-      <input type="password" id="login-password"
-        placeholder="Password">
+      <label for="login-password">Password</label>
+      <input type="password" id="login-password" autocomplete="current-password"
+        placeholder="Enter your password">
 
       <button type="button" id="login-btn">
         Login
@@ -41,14 +43,17 @@
       <h2>Create your account</h2>
       <p>Start managing your payments smarter</p>
 
-      <input type="text" id="signup-name"
-        placeholder="Business name">
+      <label for="signup-name">Business name</label>
+      <input type="text" id="signup-name" autocomplete="organization"
+        placeholder="Your business name">
 
-      <input type="email" id="signup-email"
-        placeholder="Email address">
+      <label for="signup-email">Email address</label>
+      <input type="email" id="signup-email" autocomplete="email"
+        placeholder="you@company.com">
 
-      <input type="password" id="signup-password"
-        placeholder="Password (minimum 6 characters)">
+      <label for="signup-password">Password</label>
+      <input type="password" id="signup-password" autocomplete="new-password"
+        placeholder="Minimum 6 characters">
 
       <button type="button" id="signup-btn">
         Create Account
