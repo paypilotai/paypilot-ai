@@ -1859,3 +1859,5 @@ body:not(.auth-ready)::after{content:"Loading PayPilot AI...";position:fixed;ins
  #invoice-list td[data-label="ACTIONS"] button,#all-invoice-list td[data-label="ACTIONS"] button{flex:1 1 0;min-height:44px;padding:10px 8px;white-space:nowrap}
  #invoice-list td[data-label="ACTIONS"] button:last-child,#all-invoice-list td[data-label="ACTIONS"] button:last-child{flex:0 0 52px}
 }
+
+.profile{display:none!important}
