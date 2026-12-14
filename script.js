@@ -1422,7 +1422,6 @@ document.addEventListener('click',async function(e){var b=e.target.closest('butt
     finally { button.disabled = false; button.textContent = "Save Payment"; }
   }
   async function deleteInvoice(invoice) {
-    if (!confirm("Delete invoice " + numberOf(invoice) + "? This cannot be undone.")) return;
     try {
       const bid = await businessId();
       if (bid && invoice.supabase_id) { const result = await authClient.from("invoices").delete().eq("id", invoice.supabase_id).eq("business_id", bid); if (result.error) throw result.error; }
