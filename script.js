@@ -1743,15 +1743,21 @@ window.__paypilotPdfTest=async function(){const results=[];for(const template of
     
     let y = 28;
     if (data.logo && data.logo.src && data.logo.src.startsWith("data:image")) { try { pdf.addImage(data.logo.src, data.logo.src.includes("png") ? "PNG" : "JPEG", left, y - 8, 34, 18); y += 14; } catch (e) {} }
-    pdf.setTextColor(23, 35, 60); pdf.setFont(font, "bold"); pdf.setFontSize(21);
-    pdf.splitTextToSize(data.business, 92).forEach((line) => { pdf.text(line, left, y); y += 8; });
-    pdf.setFont(font, "normal"); pdf.setFontSize(10); pdf.setTextColor(61, 75, 102);
+    pdf.setFillColor(accent[0], accent[1], accent[2]); pdf.roundedRect(left, y - 7, 11, 11, 3, 3, "F");
+    pdf.setTextColor(255, 255, 255); pdf.setFont(font, "bold"); pdf.setFontSize(13); pdf.text("*", left + 5.5, y + 0.5, { align: "center" });
+    pdf.setTextColor(54, 57, 73); pdf.setFontSize(19); pdf.text("PayPilot", left + 15, y + 1);
+    const brandW = pdf.getTextWidth("PayPilot");
+    pdf.setTextColor(accent[0], accent[1], accent[2]); pdf.text(" AI", left + 15 + brandW, y + 1);
+    y += 9;
+    pdf.setTextColor(54, 57, 73); pdf.setFont(font, "bold"); pdf.setFontSize(13);
+    pdf.splitTextToSize(data.business, 92).forEach((line) => { pdf.text(line, left, y); y += 6.5; });
+    pdf.setFont(font, "normal"); pdf.setFontSize(10); pdf.setTextColor(125, 141, 161);
     data.contact.forEach((line) => pdf.splitTextToSize(line, 92).forEach((part) => { pdf.text(part, left, y); y += 5; }));
     let ry = 28;
-    pdf.setTextColor(accent[0], accent[1], accent[2]); pdf.setFont(font, "bold"); pdf.setFontSize(30); pdf.text("INVOICE", right, ry, { align: "right" }); ry += 10;
-    pdf.setFontSize(12); pdf.setTextColor(23, 35, 60); pdf.text(data.number, right, ry, { align: "right" }); ry += 8;
-    pdf.setFont(font, "normal"); pdf.setFontSize(10.5);
-    [["Status", data.status], ["Issue date", data.issue], ["Due date", data.due]].forEach(([label, value]) => { pdf.setTextColor(113, 128, 150); pdf.text(label, 138, ry); pdf.setTextColor(23, 35, 60); pdf.setFont(font, "bold"); pdf.text(String(value), right, ry, { align: "right" }); pdf.setFont(font, "normal"); ry += 6.5; });
+    pdf.setTextColor(accent[0], accent[1], accent[2]); pdf.setFont(font, "bold"); pdf.setFontSize(28); pdf.text("INVOICE", right, ry, { align: "right" }); ry += 7;
+    pdf.setFontSize(11); pdf.setTextColor(125, 141, 161); pdf.setFont(font, "normal"); pdf.text(data.number, right, ry, { align: "right" }); ry += 6;
+    pdf.setFillColor(246, 246, 249); pdf.roundedRect(132, ry - 5, 60, 26, 3, 3, "F"); ry += 2;
+    [["Status", data.status], ["Issue date", data.issue], ["Due date", data.due]].forEach(([label, value]) => { pdf.setTextColor(125, 141, 161); pdf.setFont(font, "normal"); pdf.setFontSize(9.5); pdf.text(label, 137, ry); pdf.setTextColor(54, 57, 73); pdf.setFont(font, "bold"); pdf.text(String(value), right - 5, ry, { align: "right" }); ry += 7; });
     y = Math.max(y, ry) + 5;
     pdf.setDrawColor(230, 235, 245); pdf.line(left, y, right, y); y += 12;
     pdf.setFont(font, "bold"); pdf.setFontSize(10); pdf.setTextColor(accent[0], accent[1], accent[2]); pdf.text("BILL TO", left, y); y += 7;
