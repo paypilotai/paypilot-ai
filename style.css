@@ -1920,3 +1920,6 @@ div:has(>div>#pp-uc) p{margin:0;color:#7d8da1;font-size:15px;line-height:1.55}
 .pp-kpi-grid+h4{margin:26px 0 14px!important;font-size:18px}
 .pp-kpi-grid+h4~div{margin:0 0 18px!important}
 .pp-kpi-grid+h4~div>div:first-child{margin-bottom:8px;font-size:15px}
+.pp-kpi-grid+h4{margin:20px 0 10px!important}
+.pp-kpi-grid+h4~div{margin:0 0 12px!important}
+.pp-kpi-grid+h4~div>div:first-child{margin-bottom:6px}
