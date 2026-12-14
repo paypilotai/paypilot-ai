@@ -1777,3 +1777,17 @@ td{font-variant-numeric:tabular-nums}
 #pp-launch label{display:flex;align-items:flex-start;gap:10px;padding:7px 0;line-height:1.45}
 #pp-launch input[type=checkbox]{width:17px;height:17px;flex:none;margin-top:2px;accent-color:var(--blue)}
 input[type=checkbox]{accent-color:var(--blue)}
+
+/* Login spacing fix: fit phone viewport without clipped card */
+@media (max-width:640px){
+  #auth-screen{padding:16px;align-items:center}
+  .auth-container{padding:24px 20px 20px;border-radius:18px}
+  .auth-container>h1{font-size:22px;text-align:center}
+  .auth-container>p{text-align:center;margin:4px 0 18px;font-size:13px}
+  .auth-container h2{font-size:19px}
+  .auth-container #login-form>p,.auth-container #signup-form>p{margin-bottom:12px}
+  .auth-container label{margin:10px 0 5px}
+  .auth-container input{padding:11px 13px}
+  .auth-container button{margin-top:16px;padding:12px}
+  .auth-container #login-form>p:last-child,.auth-container #signup-form>p:last-child{margin-top:14px}
+}
