@@ -1422,14 +1422,14 @@ document.addEventListener('click',async function(e){var b=e.target.closest('butt
     finally { button.disabled = false; button.textContent = "Save Payment"; }
   }
   async function deleteInvoice(invoice) {
-    try {
+    if (window.__ppDeleting) return; window.__ppDeleting=1; try { if (typeof ppConfirm==="function" && !await ppConfirm("Remove invoice "+numberOf(invoice)+"?","This will also delete its payment history. This cannot be undone.","Remove")) return;
       const bid = await businessId();
       if (bid && invoice.supabase_id) { const result = await authClient.from("invoices").delete().eq("id", invoice.supabase_id).eq("business_id", bid); if (result.error) throw result.error; }
       persistInvoices(allInvoices().filter((item) => String(item.id) !== String(invoice.id)));
       persistPayments(getPayments().filter((payment) => String(payment.local_invoice_id) !== String(invoice.id) && String(payment.invoice_id) !== String(invoice.supabase_id || "")));
       toast2("Invoice deleted.");
       if (typeof refreshAll === "function") refreshAll();
-    } catch (error) { toast2(error.message || "Could not delete invoice.", "error"); }
+    } catch (error) { toast2(error.message || "Could not delete invoice.", "error"); } finally { window.__ppDeleting=0; }
   }
   function openInvoiceModal(invoice) {
     resetInvoiceForm(invoice || null);
