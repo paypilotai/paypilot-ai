@@ -1545,3 +1545,8 @@ table tbody td.pp-actions-cell button,table tbody td.pp-actions-cell a{flex:1 1 
 .hero-actions button,.header-actions button{flex:1 1 auto}
 }
 @media(max-width:640px){#pp-reports6,#page-business-settings>div,#pp-pay-settings,#pp-plans,#pp-prod,#pp-launch{padding:20px 16px!important;margin:18px 0!important}#pp-notif-modal>div{padding:22px 18px!important}}
+
+/* Auth gate: dashboard must never show before login */
+body:not(.authenticated) .app{display:none!important}
+#auth-screen{position:fixed;inset:0;z-index:9999;overflow-y:auto}
+body.authenticated #auth-screen{display:none!important}

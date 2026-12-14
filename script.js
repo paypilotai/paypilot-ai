@@ -664,12 +664,14 @@ const signupForm = document.getElementById("signup-form");
 const authMessage = document.getElementById("auth-message");
 
 function showLoginScreen() {
-  authScreen.style.display = "flex";
-  dashboard.style.display = "none";
+  document.body.classList.remove("authenticated");
+  authScreen.style.setProperty("display", "flex", "important");
+  dashboard.style.setProperty("display", "none", "important");
 }
 function showDashboard() {
-  authScreen.style.display = "none";
-  dashboard.style.display = "";
+  document.body.classList.add("authenticated");
+  authScreen.style.setProperty("display", "none", "important");
+  dashboard.style.removeProperty("display");
 }
 function showAuthMessage(message) { authMessage.textContent = message || ""; }
 
