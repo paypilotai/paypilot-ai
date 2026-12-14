@@ -1821,3 +1821,8 @@ button:hover,.primary-btn:hover{background:#5f6fe0}
  .ai-summary-grid,.ai-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
  .ai-empty,.empty-state{padding:18px!important;min-height:0!important}
 }
+
+/* No blue tap/focus border on buttons (keyboard focus stays subtle) */
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus,a:focus{outline:none}
+button:focus-visible,a:focus-visible{outline:2px solid rgba(115,128,236,.45);outline-offset:2px}
