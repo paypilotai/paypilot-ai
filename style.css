@@ -1941,3 +1941,6 @@ body.pp-plans-open .page-section:not(#page-plans){display:none!important}
 #page-plans .panel{background:transparent;border:0;box-shadow:none;padding:0}
 @media(max-width:700px){#pp-plans div[style*="display:flex"]{flex-direction:column}}
 
+body.pp-plans-open #page-title,body.pp-plans-open .page-subtitle,body.pp-plans-open footer{display:none!important}
+#page-plans .panel>h3,#page-plans .panel>p{display:none}
+body.pp-plans-open .topbar{display:none!important}
