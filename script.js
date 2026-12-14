@@ -1282,7 +1282,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if (window.__ppSavingInvoice) return; window.__ppSavingInvoice=1; setTimeout(function(){window.__ppSavingInvoice=0},3000);
     ensureInvoiceForm();
     const client = byId("invoice-client") ? byId("invoice-client").value.trim() : "";
-    const due = byId("invoice-date") ? byId("invoice-date").value : "";
+    const dueRaw = byId("invoice-date") ? byId("invoice-date").value : ""; const due = (window.parseDateInput ? window.parseDateInput(dueRaw) : dueRaw) || dueRaw;
     const totals = formTotals();
     if (!client) { toast2("Please enter a client name.", "error"); return; }
     if (!due) { toast2("Please choose a due date.", "error"); return; }
@@ -1295,7 +1295,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       id: existing ? existing.id : Date.now(), client, amount: totals.total, total: totals.total, subtotal: totals.subtotal,
       tax_rate: totals.taxRate, tax_amount: totals.taxAmount, discount: totals.discount,
       line_items: totals.items.length ? totals.items : [{ description: byId("invoice-description").value.trim() || "Service", quantity: 1, rate: totals.total, total: totals.total }],
-      description: byId("invoice-description").value.trim(), issue_date: byId("invoice-issue-date").value || new Date().toISOString().slice(0, 10),
+      description: byId("invoice-description").value.trim(), issue_date: (window.parseDateInput ? window.parseDateInput(byId("invoice-issue-date").value) : byId("invoice-issue-date").value) || new Date().toISOString().slice(0, 10),
       date: due, due_date: due, template: byId("invoice-template").value,
       invoice_number: existing ? numberOf(existing) : globalNumber,
       amount_paid: existing ? paidOf(existing) : 0, currency: localStorage.getItem("paypilot_currency") || "USD"
