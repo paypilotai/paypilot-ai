@@ -1951,3 +1951,4 @@ body.pp-plans-open .topbar{display:none!important}
 #pp-plans h4:last-of-type{margin:28px 0 10px}
 #pp-plans{text-align:left}
 #pp-plans div[style*="justify-content:space-between"]{flex-direction:row!important}
+#pp-notif-modal{position:static!important;background:transparent!important}
