@@ -1944,3 +1944,4 @@ body.pp-plans-open .page-section:not(#page-plans){display:none!important}
 body.pp-plans-open #page-title,body.pp-plans-open .page-subtitle,body.pp-plans-open footer{display:none!important}
 #page-plans .panel>h3,#page-plans .panel>p{display:none}
 body.pp-plans-open .topbar{display:none!important}
+#pp-plans h4{margin-top:28px}
