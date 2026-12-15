@@ -1972,3 +1972,6 @@ body.pp-notifications-open .topbar,body.pp-notifications-open footer{display:non
 #page-notifications h3{margin:0 0 8px!important}
 #page-notifications p{margin:0 0 18px!important}
 #pp-n-all{display:inline-block!important;margin:0 0 20px!important;padding:11px 20px!important}
+#page-notifications{padding:0!important;margin:0!important;width:100%!important}
+#page-notifications #pp-notif-modal>div{margin:0!important;width:100%!important;max-width:100%!important}
+#pp-n-all{margin-left:0!important}
