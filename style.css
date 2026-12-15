@@ -1975,3 +1975,7 @@ body.pp-notifications-open .topbar,body.pp-notifications-open footer{display:non
 #page-notifications{padding:0!important;margin:0!important;width:100%!important}
 #page-notifications #pp-notif-modal>div{margin:0!important;width:100%!important;max-width:100%!important}
 #pp-n-all{margin-left:0!important}
+#page-ai-assistant .ai-aging-row,#page-ai-assistant [class*="aging"]>div{margin:0 0 14px!important;padding:0!important}
+#page-ai-assistant .ai-bar-row{margin:0 0 16px!important;padding:0!important;gap:6px!important}
+#page-ai-assistant .ai-section{padding:20px!important}
+#page-ai-assistant .ai-section h4{margin:0 0 16px!important}
