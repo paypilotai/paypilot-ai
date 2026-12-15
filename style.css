@@ -1952,3 +1952,4 @@ body.pp-plans-open .topbar{display:none!important}
 #pp-plans{text-align:left}
 #pp-plans div[style*="justify-content:space-between"]{flex-direction:row!important}
 #pp-notif-modal{position:static!important;background:transparent!important}
+#page-notifications #pp-notif-modal{display:block!important;position:static!important;opacity:1!important;visibility:visible!important}
