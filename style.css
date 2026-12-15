@@ -1963,3 +1963,8 @@ body.pp-notifications-open .page-section:not(#page-notifications){display:none!i
 body.pp-notifications-open .topbar,body.pp-notifications-open footer{display:none!important}
 #page-notifications #pp-notif-modal{display:block!important;position:static!important;background:transparent!important;padding:0!important}
 #page-notifications #pp-notif-modal>div{box-shadow:none!important;padding:0!important;max-width:100%!important;max-height:none!important;overflow:visible!important}
+#page-notifications{background:transparent;border:0;box-shadow:none;padding:8px 4px}
+#page-notifications #pp-notif-modal>div{background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 6px 24px rgba(54,57,73,.06)}
+#page-notifications h3{font-size:26px;margin:0 0 6px;color:#363949}
+#page-notifications p{color:#7d8da1;line-height:1.6}
+#pp-n-all{padding:10px 18px!important;border-radius:12px!important;font-size:14px!important;margin:14px 0 18px!important}
