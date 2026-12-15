@@ -1948,3 +1948,4 @@ body.pp-plans-open .topbar{display:none!important}
 #pp-plans p{margin-bottom:18px}
 #pp-plans button{margin-top:14px}
 #pp-plans button{margin-top:0}
+#pp-plans h4:last-of-type{margin:28px 0 10px}
