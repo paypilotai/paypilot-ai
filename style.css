@@ -1954,3 +1954,4 @@ body.pp-plans-open .topbar{display:none!important}
 #pp-notif-modal{position:static!important;background:transparent!important}
 #page-notifications #pp-notif-modal{display:block!important;position:static!important;opacity:1!important;visibility:visible!important}
 #page-notifications>h2{display:none}
+#page-notifications label,#page-notifications input[type=checkbox],#page-notifications input[type=number]{display:none!important}
