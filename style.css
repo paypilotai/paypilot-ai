@@ -1982,3 +1982,4 @@ body.pp-notifications-open .topbar,body.pp-notifications-open footer{display:non
 #page-ai-assistant .ai-form,#page-ai-assistant #reminder-empty{display:none!important}
 #page-ai-assistant .ai-workspace-heading{display:none!important}
 #reminder-result{margin:18px 0;padding:20px;background:#fff;border:1px solid #e6e9f2;border-radius:20px}
+#pp-pay-settings{display:none!important}
