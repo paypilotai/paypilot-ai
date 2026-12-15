@@ -1955,3 +1955,11 @@ body.pp-plans-open .topbar{display:none!important}
 #page-notifications #pp-notif-modal{display:block!important;position:static!important;opacity:1!important;visibility:visible!important}
 #page-notifications>h2{display:none}
 #page-notifications label,#page-notifications input[type=checkbox],#page-notifications input[type=number]{display:none!important}
+
+/* Notifications own page (class-driven, same design) */
+#page-notifications{display:none}
+body.pp-notifications-open #page-notifications{display:block!important}
+body.pp-notifications-open .page-section:not(#page-notifications){display:none!important}
+body.pp-notifications-open .topbar,body.pp-notifications-open footer{display:none!important}
+#page-notifications #pp-notif-modal{display:block!important;position:static!important;background:transparent!important;padding:0!important}
+#page-notifications #pp-notif-modal>div{box-shadow:none!important;padding:0!important;max-width:100%!important;max-height:none!important;overflow:visible!important}

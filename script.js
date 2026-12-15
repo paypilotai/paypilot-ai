@@ -2141,16 +2141,91 @@ setInterval(function(){var l=document.querySelector('#pp-team-list');if(l&&l.tex
 
 /* Legal pages + logo storage */
 (function(){document.addEventListener('click',function(e){var t=e.target.textContent.trim();if(t==='Privacy Policy'||t==='Terms'){var m=document.createElement('div');m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';m.innerHTML='<div style="background:#fff;border-radius:18px;padding:24px;max-width:560px;max-height:85vh;overflow:auto"><h3>'+t+'</h3><p>PayPilot AI helps small businesses create invoices, track payments, and manage clients. We store only the business data you enter, use it only to provide the service, never sell it, and protect it with account security. You can export or request deletion of your data anytime from Business Settings. Payments between you and your clients remain your responsibility. By using PayPilot AI you agree to use it lawfully and keep your account secure.</p><button style="padding:12px 20px;border-radius:12px;background:#7380ec;color:#fff;border:0">Close</button></div>';m.querySelector('button').onclick=function(){m.remove()};document.body.appendChild(m)}});setInterval(function(){var input=document.querySelector('input[type=file]');if(input&&!input.dataset.ppBucket){input.dataset.ppBucket='1';input.addEventListener('change',async function(){try{var f=input.files[0];if(!f||!window.authClient)return;var bid=typeof getBusinessId==='function'?await getBusinessId():null;if(bid)await authClient.storage.from('business-logos').upload(bid+'/logo-'+Date.now(),f,{upsert:true})}catch(e){}})}},1000)})();
-setInterval(function(){var m=document.querySelector('#pp-notif-modal');var inv=document.querySelector('#pp-invite-notifs');if(m&&inv&&!m.contains(inv)){inv.style.cssText='background:#f6f6f9;border:1px solid #7380ec;border-radius:14px;padding:14px;margin:12px 0';m.insertBefore(inv,m.children[1]||null)}},1000);
 setInterval(function(){document.querySelectorAll('p,span,div,h3,h4').forEach(function(e){if(e.children.length===0){e.textContent=e.textContent.replace('promise(s)','promises').replace('invoice(s)','invoices').replace('New invites for your email will appear here once the backend sends them.','Team invites will appear here.')}});document.querySelectorAll('button').forEach(function(b){if(/Preview success|Preview cancel/.test(b.textContent))b.style.display='none'})},1000);
-setInterval(function(){var m=document.querySelector('#pp-notif-modal');if(m&&m.style.display!=='none'&&!document.querySelector('#page-notifications')){var page=document.createElement('section');page.id='page-notifications';page.className='page-section panel';page.innerHTML='<h2>Notifications</h2>';document.querySelector('.main').appendChild(page);page.appendChild(m)}},1000);
-setInterval(function(){var p=document.querySelector('#page-notifications');if(p){document.querySelectorAll('.page-section').forEach(function(s){if(s!==p)s.style.display='none'});p.style.display='block';p.querySelectorAll('p,div').forEach(function(e){if(e.children.length===0)e.textContent=e.textContent.replace('Automation queue — reminders are drafts only and never auto-send without a backend and client consent','Your reminders and updates.')})}},800);
-document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&!/Notifications/.test(a.textContent)){var p=document.querySelector('#page-notifications');if(p)p.remove()}},true);
-setInterval(function(){if(document.querySelector('#page-notifications')){document.querySelectorAll('.topbar,footer').forEach(function(e){e.style.display='none'})}},800);
 
 /* Admin broadcast */
-(function(){async function load(){try{if(!window.authClient)return;var r=await authClient.from('admin_notifications').select('*').order('created_at',{ascending:false}).limit(20);if(r.error)return;var page=document.querySelector('#page-notifications');if(page&&r.data.length&&!page.querySelector('#pp-admin-notifs')){var d=document.createElement('div');d.id='pp-admin-notifs';d.innerHTML='<h3>From PayPilot Team</h3>'+r.data.map(function(n){return '<div style="background:#f6f6f9;border-radius:14px;padding:14px;margin:10px 0"><b>'+n.title+'</b><p>'+n.body+'</p></div>'}).join('');page.appendChild(d)}}catch(e){}}setInterval(load,3000);
+(function(){async function load(){try{if(!window.authClient)return;var r=await authClient.from('admin_notifications').select('*').order('created_at',{ascending:false}).limit(20);if(r.error)return;var page=document.querySelector('#page-notifications');if(page&&r.data.length&&!page.querySelector('#pp-admin-notifs')){var d=document.createElement('div');d.id='pp-admin-notifs';var esc=function(s){var x=document.createElement('div');x.textContent=s||'';return x.innerHTML};d.innerHTML='<h3>From PayPilot Team</h3>'+r.data.map(function(n){return '<div style="background:#f6f6f9;border-radius:14px;padding:14px;margin:10px 0"><b>'+esc(n.title)+'</b><p>'+esc(n.body)+'</p></div>'}).join('');page.appendChild(d)}}catch(e){}}setInterval(load,3000);
 function admin(){var page=document.querySelector('#page-business-settings');if(!page||document.querySelector('#pp-admin-send'))return;var box=document.createElement('div');box.id='pp-admin-send';box.className='panel';box.innerHTML='<h3>Send notification to users</h3><div class="settings-form"><label>Title<input id="pp-admin-title" placeholder="Announcement title"></label><label>Message<textarea id="pp-admin-body" placeholder="Write message for all users"></textarea></label><div class="settings-actions"><button type="button" id="pp-admin-btn">Send to all users</button></div></div>';page.appendChild(box);box.querySelector('#pp-admin-btn').onclick=async function(){var t=box.querySelector('#pp-admin-title').value.trim(),b=box.querySelector('#pp-admin-body').value.trim();if(!t||!b)return;var r=await authClient.from('admin_notifications').insert({title:t,body:b});if(window.showToast)showToast(r.error?'Could not send.':'Notification sent to all users.',r.error?'error':'success')}}setInterval(admin,1000)})();
-setInterval(function(){var p=document.querySelector('#page-notifications');if(p)p.querySelectorAll('button').forEach(function(b){if(b.textContent.trim()==='Save settings')b.style.display='none'})},800);
-setInterval(function(){var p=document.querySelector('#page-notifications');if(!p)return;p.querySelectorAll('div,p,h4,button').forEach(function(e){var t=e.textContent.trim();if(/Remind|days before|overdue every|^History$|No history yet/.test(t)&&e.children.length<3)e.style.display='none';if(t==='Close')e.style.display='none';if(e.children.length===0)e.textContent=e.textContent.replace('updates..','updates.')})},800);
-setInterval(function(){var p=document.querySelector('#page-notifications');if(p){p.style.display='block';var m=document.querySelector('#pp-notif-modal');if(m)m.style.display='block'}},500);
+
+/* Notifications own page: list + team invites + admin messages only.
+   Settings controls, History and Close never show here; design unchanged. */
+(function(){
+  function page(){
+    var p=document.querySelector('#page-notifications');
+    if(!p){
+      var main=document.querySelector('.main')||document.querySelector('main');
+      if(!main)return null;
+      p=document.createElement('section');
+      p.id='page-notifications';
+      p.className='page-section panel';
+      main.appendChild(p);
+    }
+    return p;
+  }
+  function clean(m){
+    if(!m||m.dataset.ppClean)return;
+    m.dataset.ppClean='1';
+    m.style.cssText='';
+    var inner=m.firstElementChild;
+    if(inner)inner.style.cssText='';
+    m.querySelectorAll('label').forEach(function(e){e.style.display='none'});
+    var before=m.querySelector('#pp-n-before');
+    if(before&&before.parentElement){
+      var row=before.parentElement;
+      var all=m.querySelector('#pp-n-all');
+      if(all&&inner){all.style.margin='4px 0 8px';inner.insertBefore(all,row)}
+      row.style.display='none';
+    }
+    m.querySelectorAll('h3').forEach(function(h){
+      if(h.textContent.trim()==='History'){
+        var next=h.nextElementSibling;
+        h.style.display='none';
+        if(next&&(next.tagName==='P'||next.tagName==='DIV'))next.style.display='none';
+      }
+    });
+    ['#pp-n-save','#pp-n-close'].forEach(function(sel){
+      var b=m.querySelector(sel);if(b)b.style.display='none';
+    });
+    m.querySelectorAll('p').forEach(function(e){
+      if(e.children.length===0){
+        e.textContent=e.textContent
+          .replace('Automation queue — reminders are drafts only and never auto-send without a backend and client consent','Your reminders and updates.')
+          .replace('updates..','updates.');
+      }
+    });
+  }
+  function tick(){
+    var m=document.querySelector('#pp-notif-modal');
+    var inv=document.querySelector('#pp-invite-notifs');
+    if(m&&document.body.classList.contains('pp-notifications-open')){
+      var p=page();if(!p)return;
+      if(m.parentElement!==p)p.appendChild(m);
+      clean(m);
+      if(inv&&inv.parentElement!==p){
+        inv.style.cssText='background:#f6f6f9;border:1px solid #7380ec;border-radius:14px;padding:14px;margin:12px 0';
+        p.insertBefore(inv,m);
+      }
+      if(inv)inv.style.display='';
+    }else if(inv&&!document.querySelector('#page-notifications')?.contains(inv)){
+      inv.style.display='none';
+    }
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a');
+    if(!a)return;
+    if(a.id==='pp-notif-link'||/Notifications/.test(a.textContent)){
+      document.body.classList.remove('pp-plans-open');
+      document.body.classList.add('pp-notifications-open');
+      var nav=document.querySelector('.sidebar nav');
+      if(nav)nav.querySelectorAll('a').forEach(function(x){x.classList.toggle('active',x===a)});
+      setTimeout(tick,0);
+    }else if(a.closest('.sidebar nav')){
+      document.body.classList.remove('pp-notifications-open');
+      document.querySelectorAll('.topbar,footer').forEach(function(el){el.style.display=''});
+      document.querySelectorAll('.page-section').forEach(function(s){
+        if(s.id!=='page-plans'&&s.id!=='page-notifications')s.style.display='';
+      });
+    }
+  },true);
+  setInterval(tick,300);
+})();
