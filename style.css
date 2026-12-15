@@ -1979,3 +1979,4 @@ body.pp-notifications-open .topbar,body.pp-notifications-open footer{display:non
 #page-ai-assistant .ai-bar-row{margin:0 0 16px!important;padding:0!important;gap:6px!important}
 #page-ai-assistant .ai-section{padding:20px!important}
 #page-ai-assistant .ai-section h4{margin:0 0 16px!important}
+#page-ai-assistant .ai-form,#page-ai-assistant #reminder-empty{display:none!important}
